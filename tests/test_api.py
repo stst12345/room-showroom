@@ -133,7 +133,7 @@ def main():
     dt = "261218T083000Z"
     path = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search?keyword=%EC%86%8C%ED%8C%8C&limit=3"
     header = ls.coupang_auth_header("AK", "SK", "GET", path, dt)
-    expected_sig = hmac.new(b"SK", f"{dt}GET{path}".encode("utf-8"), hashlib.sha256).hexdigest()
+    expected_sig = hmac.new(b"SK", f"{dt}GET{path.replace('?', '', 1)}".encode("utf-8"), hashlib.sha256).hexdigest()
     check_true("서명 헤더 CEA 형식", header.startswith("CEA algorithm=HmacSHA256, access-key=AK, signed-date=" + dt + ", signature="))
     check("서명 일치", header.split("signature=")[1], expected_sig)
     check("signed-date 형식 yyMMddTHHmmssZ", ls.coupang_datetime(datetime(2026, 12, 18, 8, 30, 0, tzinfo=timezone.utc)), dt)
@@ -514,7 +514,7 @@ def main():
     auth = stub_state["last_auth"]
     check_true("Authorization CEA 헤더", auth.startswith("CEA algorithm=HmacSHA256, access-key=TEST-AK, signed-date="))
     sd = auth.split("signed-date=")[1].split(",")[0]
-    expected = hmac.new(b"TEST-SK", f"{sd}GET{stub_state['last_path']}".encode("utf-8"), hashlib.sha256).hexdigest()
+    expected = hmac.new(b"TEST-SK", f"{sd}GET{stub_state['last_path'].replace('?', '', 1)}".encode("utf-8"), hashlib.sha256).hexdigest()
     check("GET 요청 서명 일치", auth.split("signature=")[1], expected)
     dl_auth = stub_state["deeplink_auth"]
     dl_sd = dl_auth.split("signed-date=")[1].split(",")[0]

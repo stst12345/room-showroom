@@ -180,7 +180,9 @@ def coupang_datetime(dt: datetime | None = None) -> str:
 
 
 def coupang_auth_header(access_key: str, secret_key: str, method: str, path_with_query: str, signed_date: str) -> str:
-    message = f"{signed_date}{method}{path_with_query}"
+    # 쿠팡 파트너스 OPEN API 서명 메시지 = signed-date + method + path + query ('?' 구분자 없음)
+    pathname, _sep, query = path_with_query.partition("?")
+    message = f"{signed_date}{method}{pathname}{query}"
     signature = hmac.new(secret_key.encode("utf-8"), message.encode("utf-8"), hashlib.sha256).hexdigest()
     return (
         f"CEA algorithm=HmacSHA256, access-key={access_key}, "

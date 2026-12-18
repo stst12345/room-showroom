@@ -246,7 +246,11 @@ async function hmacSha256Hex(secret, message) {
 }
 
 function coupangSigningMessage(signedDate, method, pathWithQuery) {
-  return `${signedDate}${method}${pathWithQuery}`;
+  // 쿠팡 파트너스 OPEN API 서명 메시지 = signed-date + method + path + query ('?' 구분자 없음)
+  const qIndex = pathWithQuery.indexOf('?');
+  const pathname = qIndex === -1 ? pathWithQuery : pathWithQuery.slice(0, qIndex);
+  const query = qIndex === -1 ? '' : pathWithQuery.slice(qIndex + 1);
+  return `${signedDate}${method}${pathname}${query}`;
 }
 
 async function coupangAuthHeader(accessKey, secretKey, method, pathWithQuery, signedDate) {

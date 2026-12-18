@@ -201,7 +201,7 @@ def main():
 
         # 쿠팡 서명·검색 헬퍼
         check("coupangDatetime UTC 형식", jsval(fctx, "P.coupangDatetime(new Date(Date.UTC(2026, 11, 18, 8, 30, 0)))"), '"261218T083000Z"')
-        check("coupangSigningMessage 형식", jsval(fctx, "P.coupangSigningMessage('261218T083000Z', 'GET', '/v2/x?keyword=a')"), '"261218T083000ZGET/v2/x?keyword=a"')
+        check("coupangSigningMessage 형식(? 제거)", jsval(fctx, "P.coupangSigningMessage('261218T083000Z', 'GET', '/v2/x?keyword=a')"), '"261218T083000ZGET/v2/xkeyword=a"')
         check("COUPANG_SEARCH_PATH", jsval(fctx, "P.COUPANG_SEARCH_PATH"), '"/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"')
         check("COUPANG_DEEPLINK_PATH", jsval(fctx, "P.COUPANG_DEEPLINK_PATH"), '"/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink"')
         check("coupangSearchUrl 인코딩", jsval(fctx, "P.coupangSearchUrl('원목 협탁').startsWith('https://www.coupang.com/np/search?q=%EC%9B%90%EB%AA%A9%20%ED%98%91%ED%83%81')"), "true")
