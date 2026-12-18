@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <title>핀룸 관리자 — 클릭 통계 · 룸/댓글 관리</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101522'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%232f6bff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <!-- 로그인 화면 -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="login-logo"><span class="login-mark">+</span> 핀룸 관리자</div>
+      <p class="login-sub">통계 대시보드 · 유저 룸/댓글 관리는 로그인 후 이용할 수 있어요.</p>
+      <label for="admin-username">관리자 아이디</label>
+      <input type="text" id="admin-username" name="username" autocomplete="username" placeholder="아이디" required>
+      <label for="admin-password">비밀번호</label>
+      <input type="password" id="admin-password" name="password" autocomplete="current-password" placeholder="비밀번호" required>
+      <p class="login-error" id="login-error" hidden></p>
+      <button type="submit" id="login-btn" class="primary-btn">로그인</button>
+    </form>
+  </section>
+
+  <!-- 관리자 앱 -->
+  <div id="app-view" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand"><span class="login-mark small">+</span> 핀룸 관리자</div>
+        <nav class="admin-tabs" aria-label="관리자 메뉴">
+          <button type="button" class="admin-tab active" data-tab="dashboard">통계 대시보드</button>
+          <button type="button" class="admin-tab" data-tab="rooms">룸 관리</button>
+          <button type="button" class="admin-tab" data-tab="comments">댓글 관리</button>
+        </nav>
+        <div class="admin-header-right">
+          <a class="admin-link" href="/" target="_blank" rel="noopener">사이트 보기 ↗</a>
+          <button type="button" class="logout-btn" id="logout-btn">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- 통계 대시보드 -->
+      <section id="tab-dashboard" class="admin-tab-panel">
+        <div class="panel-head">
+          <h1>핀 클릭 통계 대시보드</h1>
+          <button type="button" class="ghost-btn" id="refresh-btn">새로고침</button>
+        </div>
+
+        <div class="stat-grid" id="stat-cards"></div>
+
+        <section class="panel-card">
+          <div class="panel-card-head">
+            <h2>최근 7일 핀 클릭 추이</h2>
+            <span class="hint" id="trend-summary"></span>
+          </div>
+          <div id="trend-chart" class="trend-chart" role="img" aria-label="최근 7일 핀 클릭 추이 차트"></div>
+        </section>
+
+        <div class="two-col">
+          <section class="panel-card">
+            <div class="panel-card-head"><h2>인기 룸 TOP 10</h2><span class="hint">점수 = 클릭 + 좋아요×3 + 댓글×5</span></div>
+            <div id="top-rooms" class="rank-list"></div>
+          </section>
+          <section class="panel-card">
+            <div class="panel-card-head">
+              <h2>클릭 많은 상품 핀 TOP 10</h2>
+              <span class="hint">어느 방의 무슨 상품이 많이 눌렸는지</span>
+            </div>
+            <div id="top-pins" class="rank-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 룸 관리 -->
+      <section id="tab-rooms" class="admin-tab-panel" hidden>
+        <div class="panel-head"><h1>룸 관리</h1></div>
+        <div class="filter-row">
+          <div class="chips" id="room-type-chips">
+            <button type="button" class="chip active" data-type="all">전체</button>
+            <button type="button" class="chip" data-type="official">공식 룸</button>
+            <button type="button" class="chip" data-type="user">유저 룸</button>
+          </div>
+          <select id="room-status-select" aria-label="룸 상태 필터">
+            <option value="all">모든 상태</option>
+            <option value="active">공개</option>
+            <option value="hidden">숨김</option>
+            <option value="deleted">삭제</option>
+          </select>
+        </div>
+        <p class="hint" id="room-count"></p>
+        <div id="admin-rooms" class="admin-list"></div>
+      </section>
+
+      <!-- 댓글 관리 -->
+      <section id="tab-comments" class="admin-tab-panel" hidden>
+        <div class="panel-head"><h1>댓글 관리</h1></div>
+        <div class="filter-row">
+          <div class="chips" id="comment-status-chips">
+            <button type="button" class="chip active" data-status="all">전체</button>
+            <button type="button" class="chip" data-status="visible">공개</button>
+            <button type="button" class="chip" data-status="hidden">숨김</button>
+          </div>
+          <span class="hint" id="comment-count"></span>
+        </div>
+        <div id="admin-comments" class="admin-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="admin-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

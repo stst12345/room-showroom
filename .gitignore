@@ -1,0 +1,12 @@
+# 로컬 전용
+__pycache__/
+*.pyc
+local.db
+*.db
+tmp/
+.dev.vars
+.wrangler/
+node_modules/
+
+# 프리뷰 스크린샷은 저장소에 포함(screenshots/), 테스트 산출물만 제외
+tests/__pycache__/

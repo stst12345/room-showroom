@@ -1,0 +1,15 @@
+name = "room-showroom"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+# Cloudflare D1 바인딩 — 배포 시 `wrangler d1 create room-showroom-db` 로 발급받은 database_id를 넣는다.
+[[d1_databases]]
+binding = "DB"
+database_name = "room-showroom-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAGzpZzDrEwXcq9GQ"
+# 관리자(/admin) 아이디 — ADMIN_PASSWORD·TURNSTILE_SECRET_KEY·COUPANG_ACCESS_KEY·COUPANG_SECRET_KEY 는
+# `wrangler pages secret put <NAME>` 로만 넣는다.
+ADMIN_USERNAME = "fly9496"
