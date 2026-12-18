@@ -334,7 +334,7 @@ async function coupangSearchLive(env, query, limit) {
     const qs = new URLSearchParams({ keyword: query, limit: String(limit) }).toString();
     const path = `${COUPANG_SEARCH_PATH}?${qs}`;
     const data = await coupangHttp(env, 'GET', path);
-    if (!data || data.rCode !== 0) throw new Error(`coupang rCode=${data ? data.rCode : 'invalid'}`);
+    if (!data || String(data.rCode) !== '0') throw new Error(`coupang rCode=${data ? data.rCode : 'invalid'}`);
     const products = ((data.data && data.data.productData) || []).filter((p) => p && typeof p === 'object').slice(0, limit);
 
     const links = {};

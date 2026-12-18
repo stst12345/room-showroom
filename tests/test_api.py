@@ -460,9 +460,9 @@ def main():
             stub_state["last_auth"] = self.headers.get("Authorization")
             stub_state["last_path"] = self.path
             if "fail=1" in self.path:
-                return self._json({"rCode": 1, "rMessage": "error"})
+                return self._json({"rCode": "1", "rMessage": "error"})
             return self._json({
-                "rCode": 0,
+                "rCode": "0",
                 "rMessage": "",
                 "data": {
                     "landingUrl": "https://www.coupang.com",

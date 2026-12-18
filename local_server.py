@@ -266,7 +266,7 @@ def coupang_search_live(server, conn, query: str, limit: int) -> dict:
         qs = urllib.parse.urlencode({"keyword": query, "limit": limit})
         path = f"{COUPANG_SEARCH_PATH}?{qs}"
         data = _coupang_http(server, "GET", path)
-        if not isinstance(data, dict) or data.get("rCode") != 0:
+        if not isinstance(data, dict) or str(data.get("rCode")) != "0":
             raise ValueError(f"coupang rCode={data.get('rCode') if isinstance(data, dict) else 'invalid'}")
         products = ((data.get("data") or {}).get("productData")) or []
         products = [p for p in products if isinstance(p, dict)][:limit]
