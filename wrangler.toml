@@ -6,10 +6,10 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "room-showroom-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "55a1ff25-0636-4849-8fe1-a6f588f468f8"
 
 [vars]
-TURNSTILE_SITE_KEY = "0x4AAAAAAGzpZzDrEwXcq9GQ"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG1pyB0jbIA6NuI2"
 # 관리자(/admin) 아이디 — ADMIN_PASSWORD·TURNSTILE_SECRET_KEY·COUPANG_ACCESS_KEY·COUPANG_SECRET_KEY 는
 # `wrangler pages secret put <NAME>` 로만 넣는다.
 ADMIN_USERNAME = "fly9496"
