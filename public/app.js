@@ -118,7 +118,10 @@
       var on = !!(ads.enabled && slotId && /^\d{6,}$/.test(slotId) && !/^0+$/.test(slotId));
       slotEl.classList.toggle('ads-enabled', on);
       slotEl.classList.toggle('ads-off', !on);
-      if (on) activateAd(slotEl);
+      if (on) {
+        if (slotEl.offsetParent === null) parkAdIns(slotEl);
+        else activateAd(slotEl);
+      }
     });
     if (ads.enabled && ads.client) {
       loadAdsenseScript(ads.client);
@@ -134,11 +137,36 @@
     return slot.id || '';
   }
 
+  // 숨겨진 뷰(룸 상세)의 광고 ins는 DOM에서 잠시 떼어 둔다.
+  // adsbygoogle.push({})는 DOM 순서상 다음 미처리 <ins>를 처리하므로, 숨겨진 ins가
+  // 앞에 있으면 뒤 슬롯(하단 멀티플렉스)이 밀리고 폭 0 오류가 난다.
+  var parkedAdIns = {};
+
+  function parkAdIns(slotEl) {
+    var key = slotEl.getAttribute('data-slot');
+    if (parkedAdIns[key]) return;
+    var ins = $('.adsbygoogle', slotEl);
+    if (ins && ins.parentNode) {
+      parkedAdIns[key] = ins;
+      ins.parentNode.removeChild(ins);
+    }
+  }
+
+  function restoreAdIns(slotEl) {
+    var key = slotEl.getAttribute('data-slot');
+    var ins = parkedAdIns[key];
+    if (ins && !ins.parentNode) {
+      var ph = $('.ad-placeholder', slotEl);
+      if (ph) slotEl.insertBefore(ins, ph); else slotEl.appendChild(ins);
+    }
+  }
+
   function activateAd(slotEl) {
     if (!slotEl || slotEl.getAttribute('data-ad-activated') === '1') return;
-    // 숨겨진 뷰(룸 상세) 안의 광고는 화면에 보여질 때 요청한다.
-    if (slotEl.offsetParent === null) return;
     if (!slotEl.classList.contains('ads-enabled')) return;
+    restoreAdIns(slotEl);
+    // 화면에 보이지 않는 슬롯은 보여질 때까지 요청하지 않는다.
+    if (slotEl.offsetParent === null) return;
     slotEl.setAttribute('data-ad-activated', '1');
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -150,10 +178,9 @@
   }
 
   function loadAdsenseScript(client) {
-    if (document.querySelector('script[data-adsense], script[src*="adsbygoogle.js"]')) return;
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
     var s = document.createElement('script');
     s.async = true;
-    s.setAttribute('data-adsense', '1');
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
     s.crossOrigin = 'anonymous';
     document.head.appendChild(s);

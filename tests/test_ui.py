@@ -154,7 +154,8 @@ def main():
             slots = page.evaluate("() => Array.from(document.querySelectorAll('.ad-slot')).map(e => e.dataset.slot)")
             check("광고 슬롯 순서", slots, ["top", "mid", "bottom"])
             live_slots = page.evaluate("() => Array.from(document.querySelectorAll('.ad-slot .adsbygoogle')).map(e => e.dataset.adSlot)")
-            check("광고 실슬롯 3개", live_slots, ["6830285465", "9805125139", "5181006926"])
+            check("피드 광고 ins 2개(상단·하단)", live_slots, ["6830285465", "5181006926"])
+            check("중간 광고 ins는 숨김 뷰에서 대기", page.locator(".ad-slot.ad-mid .adsbygoogle").count(), 0)
             check_true("상단·하단 광고 활성화(ads-enabled)", page.locator(".ad-slot.ad-top.ads-enabled").count() == 1 and page.locator(".ad-slot.ad-bottom.ads-enabled").count() == 1)
             check_true("상단 placeholder 숨김(활성화)", not page.locator(".ad-slot.ad-top .ad-placeholder").is_visible())
             check("adsense 로더 스크립트 1개(테스트 차단)", page.locator('script[src*="googlesyndication"]').count(), 1)
@@ -241,6 +242,7 @@ def main():
             check_true("룸 상세 핀 도트 3개 이상", room_pin_count >= 3, str(room_pin_count))
             check_true("룸 상세 중간 인아티클 광고 visible", page.locator(".ad-slot.ad-mid").is_visible())
             check_true("중간 광고 활성화(ads-enabled)", page.locator(".ad-slot.ad-mid.ads-enabled").count() == 1 and not page.locator(".ad-slot.ad-mid .ad-placeholder").is_visible())
+            check("룸 상세에서 중간 광고 ins 복원", page.evaluate("() => { const i=document.querySelector('.ad-slot.ad-mid .adsbygoogle'); return i ? i.dataset.adSlot : null; }"), "9805125139")
             check_true("룸 상세 핀 칩 수 = 핀 수", page.locator("#room-pin-chips .pin-chip").count() == room_pin_count)
             # 핀 도트 클릭 → 팝오버
             page.locator("#room-pins-layer .pin-dot").first.click()
