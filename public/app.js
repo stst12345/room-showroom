@@ -305,6 +305,8 @@
     if (state.currentRoom && state.currentRoom.id === room.id) {
       $('#like-count').textContent = String(room.likeCount);
       $('#room-comment-count').textContent = String(room.commentCount);
+      var pinCount = Array.isArray(room.pins) ? room.pins.length : Number(room.pinCount || 0);
+      $('#room-pin-count').textContent = String(pinCount);
       $('#room-click-count').textContent = Number(room.clickCount).toLocaleString('ko-KR');
       var likeBtn = $('#like-btn');
       likeBtn.classList.toggle('liked', !!room.myLike);

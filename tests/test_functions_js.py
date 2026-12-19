@@ -272,6 +272,7 @@ def main():
     check_true("app.js 핀 클릭 API 기록", "/click" in app_src and "recordPinClick" in app_src and "window.open" in app_src)
     check_true("app.js canvas WebP 압축", "canvas.toDataURL('image/webp'" in app_src and "compressImage" in app_src and "1280" in app_src)
     check_true("app.js ESC·닫기 동작", "Escape" in app_src and "popover-close" in app_src and "closePopover" in app_src)
+    check_true("app.js 룸 상세 통계 핀 수 갱신(#room-pin-count)", "#room-pin-count" in app_src and "room.pins.length" in app_src and "room.pinCount" in app_src)
     check_true("app.js Turnstile 토큰 전송", "turnstileToken" in app_src and "challenges.cloudflare.com/turnstile" in app_src)
     check_true("app.js 허니팟 전송", "upload-website" in app_src and "cf-website" in app_src)
     check_true("style.css 모바일 핀 34px 터치", re.search(r"@media \(max-width: 640px\)[\s\S]*?\.pin-dot \{ width: 34px; height: 34px;", style_css) is not None)
